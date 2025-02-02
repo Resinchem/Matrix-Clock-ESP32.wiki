@@ -1,7 +1,5 @@
 ## Matrix Clock Wiki
 
-**_THE WIKI IS CURRENTLY BEING UPLOADED.  CHECK BACK WITHIN AN HOUR OR SO FOR THE FULL WIKI._**  When this message is removed, the full wiki will be available.
-
 This is a substantial upgrade to the [original matrix clock project](https://github.com/Resinchem/LED-Matrix-Clock_WS2812b) that required Home Assistant/MQTT for management.  This version is standalone and has its own web interface for managing all settings and features.<br>
 
 ![Clock_Modes](https://github.com/user-attachments/assets/6b27a0e8-029c-46b6-83a6-97a6dd2dc785)
