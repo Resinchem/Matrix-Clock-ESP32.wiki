@@ -95,3 +95,6 @@ While WiFi is required to connect to the web settings page, it is possible to us
 - _New Features_: Obviously any new features added that require Internet connectivity would not be available.
 
 Once the controller has been onboarded, it is recommended that you install the ESP32 and connect the controller to the matrix and any other peripherals if you have not yet done so.  All other settings and options will be maintained via the web settings interface.
+
+### Initial Starting Values Incorrect
+Do not be concerned if upon initial setup the displayed time is incorrect and/or the temperature value(s) show zero.  You still need to complete some initial configuration for things like time zone, temperature sources, etc.  But once the controller is onboarded, you can just go to the IP address to access the web settings and update these values.  This is covered in the Using the Web Settings section.
