@@ -21,11 +21,11 @@ Follow your OS instructions for the process of installing the appropriate driver
 
 **Flash fails during 'Connecting...'  step**
 
-To upload code to the ESP32, the board must be placed into flashing mode.  Most utilities will attempt to do this by sending a code to the board.  On some boards, this doesn't work.  So you need to manually put the board into flashing mode by pressing and holding down the 'BOOT' butotn on the ESP32 before the connection attempt begins and not releasing it until the connection is established.
+To upload code to the ESP32, the board must be placed into flashing mode.  Most utilities will attempt to do this by sending a code to the board.  On some boards, this doesn't work.  So you need to manually put the board into flashing mode by pressing and holding down the 'BOOT' button on the ESP32 before the connection attempt begins and not releasing it until the connection is established.
 
 ![12a_ESP32BootButton](https://github.com/user-attachments/assets/9da6211f-66dd-4602-a05b-a3c9ec08d80a)
 
-Depending on the board, you might need to hold this button down before applying power via the USB port and continue to hold it down until a connection is established from the flashing software.  In other cases, it is good enough to press and hold the button just prior to starting the flash.
+Depending on the board, you might only need to press the boot button right before the connection is made.  In other cases, you may need to hold this button down before applying power via the USB port and continue to hold it down until a connection is established from the flashing software.
 
 ### Onboarding and Initial Configuration Issues
 These issues relate to the initial onboarding of the ESP32 after the firmware has first been flashed.
@@ -36,8 +36,11 @@ If after initially flashing the firmware, you do not see a _MatrixClock_AP_ hots
 - Try restarting or power cycling the board.  Some flashing utilities may leave the board in flashing mode.  Power cycling should boot the board into regular operating mode.
 
 - Assure you are near the ESP32.  The ESP32 does not have the power to broadcast a strong or far-reaching signal like your home router or wireless access points.  You should be within a few feet of the controller when onboarding.
+
 - Is the blue LED on the ESP32 lit?  This indicates the board has successfully joined WiFi and therefore the hotspot will not broadcast. You can confirm this by using your router or other network software to see if you can find the board on your network.  Or if you know the IP address, you can try entering it into a browser of a device on the same WiFi network.  If the settings page is displayed, the board is on your WiFi.
+
 - Did you flash the correct compiled .bin file?  Note that you _**cannot**_ flash the source code or .ino file directly to the ESP32.  The source code must be compiled and flashed using something like the Arduino IDE.  If using another utility, you must flash the .bin version of the firmware.
+
 - If none of the above resolve the issue, you might try flashing the firmware again... or even trying a different flashing utility.  Some boards work better with different utilities or methods of flashing.  You can also try a different mobile device.
 
 **ESP32 does not join WiFi after onboarding**
