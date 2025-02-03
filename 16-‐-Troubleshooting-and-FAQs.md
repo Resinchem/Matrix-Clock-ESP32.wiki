@@ -87,15 +87,19 @@ _**Note**_: As described under the wiki section on using the web settings, any c
 
 **External (outdoor) Temperature is 0° or obviously incorrect**
 
-To obtain an external temperature, you currently must obtain and enter an OpenWeatherMap API key in the settings.  If no key, or an incorrect key, is present in the configuration, then the returned temperature will always show zero.
+If you are using your own third-party system and the local API as the outdoor temperature source, the temperature will default to 0° until a new value is pushed from the external system.  This will occur when changing the temperature source in the settings or anytime the controller reboots.
 
-Assure you have also entered the correct latitude/longitude for your location.  If you enter the wrong coordinates, you will receive the temperature from that location.  If necessary, use Google maps or other online source to verify your lat/long, remembering that one or both values may be negative depending on your global location.
+If using OWM to obtain an external temperature, you must obtain and enter an OpenWeatherMap API key in the settings.  If no key, or an incorrect key is present in the configuration, then the returned temperature will always show zero.
+
+Assure you have also entered the correct latitude/longitude for your location when using OWM.  If you enter the wrong coordinates, you will receive the temperature from that location.  If necessary, use Google maps or other online source to verify your lat/long, remembering that one or both values may be negative depending on your global location.
 
 Occasionally, there is an issue with the OpenWeatherMap API.  When this happens, the temperature may temporarily show 0°.  Normally these issues are short-lived and it is likely that temperature will correct itself on the next update, as specified in the settings.
 
-**Internal (indoor) Temperature is incorrect**
+**Internal (indoor) Temperature is 0° F or obviously incorrect**
 
-If built as shown, the system uses an AHT20 temperature/humidity sensor installed in the physical control box (the one with the rotary encoder and push buttons).  Both the temperature sensor and rotary encoder require power and therefore can generate a small amount of heat.  This can impact the highly sensitive AHT20 sensor.  Or installing the matrix near a window or heating/cooling source can also impact accuracy.  However, an indoor temperature correction value can be applied via the settings.
+If using the local API option and an external third-party system as the source for the indoor temperature, the temperature will default to 0° until it receives a value via the local API. This will occur when changing the temperature source in the settings or anytime the controller reboots.
+
+If built as shown and the indoor temperature source is set to 'Onboard Sensor', the system will use an AHT20 temperature/humidity sensor installed in the physical control box (the one with the rotary encoder and push buttons) for the indoor temperature.  Both the temperature sensor and rotary encoder require power and therefore can generate a small amount of heat.  This can impact the highly sensitive AHT20 sensor.  Or installing the matrix near a window or heating/cooling source can also impact accuracy.  However, an indoor temperature correction value can be applied via the settings.
 
 ![06L_Temperature_Sensor](https://github.com/user-attachments/assets/11bfbb74-7a0e-4d64-8082-2b7f42cfe162)
 
