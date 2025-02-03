@@ -12,10 +12,11 @@ Some key features of the project:
 - Completely customizable via web app, including colors, layout, mode switching, etc.
 - Optional time-syncing to NTP server
 - Time display in 12-hour, 24-hour or binary clock modes
-- Display indoor temperature (local sensor), outdoor temperature (OpenWeatherMap) or both in either °F or °C
+- Display indoor temperature, outdoor temperature or both in either °F or °C
 - Customizable team names for scoreboard mode
 - Multiple text effects (flash, fade-in, rainbow, etc.)
 - Responsive app so settings can be accessed from desktop browser, tablet or phone
+- API for optional integration/automations via third party system (e.g. Home Assistant)
 - The standard build also includes the following:
     - Onboard temperature sensor for indoor temp (with correction value)
     - Three push buttons for common controls (mode, advance scores, start/stop time, etc.)
