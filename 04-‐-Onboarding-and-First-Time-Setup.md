@@ -1,9 +1,7 @@
 ## Onboarding the Controller
-If the controller has never been set up or if the controller is reset, you must onboard the controller to your WiFi and specify a few starting settings.  It is recommended this step be completed before installing the ESP32 into the controller assembly.
+If the controller has never been set up or if it is reset/erased, you must onboard the controller to your WiFi and specify a few starting settings.  If you have successfully flashed the firmware, you can place the ESP32 in the controller and power up the system normally.  You can also continue to power the ESP32 via a USB cable for the onboarding process.
 
 **_IMPORTANT_**: If you are attempting to flash the firmware via USB cable and the ESP32 is installed in the controller, **DISCONNECT ANY OTHER EXTERNAL POWER SOURCES**.  Never provide two power sources (USB and external) to the ESP32 at the same time!  This will likely damage the ESP32 and could potentially damage the computer it is connected to as well.
-
-_The very first time you install the firmware onto a new ESP32, it is recommended that you remove the ESP32 from the controller, install the firmware and complete the onboarding steps in this section.  The ESP32 can then be disconnected from the USB cable and reinstalled in the controller._
 
 You will need a mobile phone or other device (e.g. tablet, laptop) that can join an ad-hoc WiFi network.  Two independent devices will be needed if you want to join the controller to a WiFi hotspot being broadcast by one of these devices.
 
@@ -14,7 +12,7 @@ You should be in the near vicinity of the controller for the onboarding process.
 
 ![Image](https://github.com/user-attachments/assets/fc031842-c3dd-43db-8621-3d471993f4d3)
 
-You should see a WiFi access point called “MatrixClock_AP”.  If you do not immediately see this access point, wait a few minutes and make sure you are within 10’ of the controller.  Restart the controller again if the AP does not appear.
+You should see a WiFi access point called “MatrixClock_AP”.  If you do not immediately see this access point (AP), wait a few minutes and make sure you are within 10’ of the controller.  Restart the controller again if the AP does not appear.
 
 Join this AP with your device.  You may be warned that the AP does not have Internet connectivity.  If prompted, select to remain connected to this AP.
 
@@ -92,7 +90,7 @@ While WiFi is required to connect to the web settings page, it is possible to us
 
 - _NTP Sync_:  You will not be able to sync time to an external NTP server (e.g. pool.ntp.org). You can point the settings at a local NTP server if you have one, or you will need to maintain (and occasionally update) the date and time yourself.
 
-- _External Temperature_:  The external temperature for your location (based on lat/long) is retrieved from OpenWeatherMap.  Without Internet connectivity, external temperature will always report 0°.  It would theoretically be possible to use a local outdoor temperature sensor, but this would require modifications to the firmware for either a physical wired sensor or to receive temperature values wirelessly via something like MQTT.  This option is currently not available nor planned so you'd need to make your own changes to the firmware.
+- _External Temperature_:  The external temperature for your location (based on lat/long) is retrieved from OpenWeatherMap.  Without Internet connectivity, external temperature will always report 0°.  It would theoretically be possible to use a local outdoor temperature sensor, but this would require modifications to the firmware for either a physical wired sensor or to receive temperature values wirelessly via something like MQTT.  A future firmware update may provide additional options for obtaining the outdoor temperature, but currently OpenWeatherMap is the sole option.
 
 - _New Features_: Obviously any new features added that require Internet connectivity would not be available.
 
