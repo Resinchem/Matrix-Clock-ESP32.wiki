@@ -1,4 +1,4 @@
-As covered in the Onboarding section, the system will use the blue LED on the ESP32 to indicate a successful WiFi connection was made. But once installed, it may be difficult to observe the LED indicators on the ESP32, so the matrix display will also used to show certain steps in the boot up process.  
+As covered in the Onboarding section, the system will use the blue LED on the ESP32 to indicate that a successful WiFi connection was made. But once installed, it may be difficult to observe the LED indicators on the ESP32, so the matrix display will also used to show certain steps in the boot up process.  
 
 One of the first things the controller attempts to do upon boot-up is to join the local WiFi and read the saved configuration file.  If either of these steps fail, the display will show the following:
 <center>
@@ -22,7 +22,7 @@ The **normal** sequence that should be seen for a routine boot up (after onboard
 Example IP address: 192.168.1.182
 </center>
 
-- _OTA Updates Enabled_: The matrix will briefly display “Upload”.  This is not an indication that an upload is occurring or that the system is ready to accept an upload.  It is only used to show that OTA updates are enabled.
+- _OTA Updates Enabled_: The matrix will briefly display “Upload”.  This is not an indication that an upload is occurring or that the system is ready to accept an upload.  It is only used to show that OTA updates are enabled and will only display for a few seconds.
 <center>
 
 ![05b_Upload](https://github.com/user-attachments/assets/2d24b8ae-2711-4729-bdcf-7dd329a81587)
