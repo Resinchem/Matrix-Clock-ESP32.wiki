@@ -58,8 +58,11 @@ If you see the above display or the blue LED on the ESP32 is not illuminated, tr
 - Check for the presence of the _MatrixClock_AP_ hotspot.  If this is broadcasting, it is a sure sign that joining WiFi failed.  Try joining the hotspot and repeating the onboarding process.  Make sure both your WiFi SSID and password are correct (these are case-sensitive) and try submitting the onboarding page again.
 
 - Assure you do not have any firewall or other networking rules that would prevent the board from joining the network.
+
 - Assure you have an adequate WiFi signal in the controller's location.  While the ESP32 has an integrated onboard antenna, it is only so good!  Placing the ESP32 into some sort of signal-blocking enclosure (e.g. metal) or near other strong sources of electrical inteference may prevent the board from connecting.  Try moving the controller to a different location.
+
 - Currently the firmware cannot join corporate or enterprise WiFi networks (anything that requires more than a simply SSID and password).  You will need to find an alternate WiFi source or even create your own WiFi hotspot using a mobile device.  More info on using a mobile hotspot is covered under the onboarding section of this wiki.
+
 - If the blue LED does not come on and you also do not see the hotspot being broadcast (or you notice the red LED occasionally flickering), this is a sign that the flash did not complete as expected.  Try reflashing and onboarding again.
 
 ### No Boot Sequence Shown on Startup
@@ -69,12 +72,12 @@ If the board has successfully joined WiFi (indicated by the blue LED on the ESP3
 
 - Assure you have not set a brightness level of 0 in your saved config file.  When the brightness level is less than around 5, the LEDs are disable and will remain off (although the initial OTA verification may still be shown).  Try either the rotary encoder or the web page (if accessible) and try increasing the brightness.
 
-- Check the web settings to assure you haven't disabled, set a brightness level or selected colors that might result in an "off" state of the timer or LEDs.
+- Check the web settings to assure you haven't disabled, set a brightness level or selected colors that might result in an "off" state of the LEDs.
 
 - If none of the above resolve the situation, you may need to double-check your wiring and connections.  Using a different GPIO pin or connecting the wrong compoent to the wrong cable could be the cause.
 
 ### Time and Sensor Issues
-These are some common issues related to the clock timer and sensors.
+These are some common issues related to the clock time or sensors.
 
 **Time shown is incorrect**
 
@@ -84,9 +87,9 @@ _**Note**_: As described under the wiki section on using the web settings, any c
 
 **External (outdoor) Temperature is 0° or obviously incorrect**
 
-To obtain an external temperature, you must obtain and enter your OpenWeatherMap API key in the settings.  If no key, or an incorrect key, is present in the configuration, then the returned temperature will always show zero.
+To obtain an external temperature, you currently must obtain and enter an OpenWeatherMap API key in the settings.  If no key, or an incorrect key, is present in the configuration, then the returned temperature will always show zero.
 
-Assure you have also entered the correct latitude/longitude for your location.  If you enter the wrong coordinates, you will receive the temperature from tha location.  If necessary, use Google maps or other online source to verify your lat/long, remembering that one or both values may be negative depending on your global location.
+Assure you have also entered the correct latitude/longitude for your location.  If you enter the wrong coordinates, you will receive the temperature from that location.  If necessary, use Google maps or other online source to verify your lat/long, remembering that one or both values may be negative depending on your global location.
 
 Occasionally, there is an issue with the OpenWeatherMap API.  When this happens, the temperature may temporarily show 0°.  Normally these issues are short-lived and it is likely that temperature will correct itself on the next update, as specified in the settings.
 
@@ -100,7 +103,7 @@ I will often used a known good source to calibrate my internal sensor.  I found 
 
 ### Rotary Encoder Issues
 
-The rotary encoder is designed to control brightness by rotating the knob and to toggle the LEDs off/on via a click of the button.  Both of these features require interrupting the main code, which runs multiple times each millisecond.  In addition, the addition of debouncing code is needed so that a single click or turn does not register multiple times.  
+The rotary encoder is designed to control brightness by rotating the knob and to toggle the LEDs off/on via a click of the button.  Both of these features require interrupting the main code, which runs multiple times every few milliseconds.  Plus, the addition of debouncing code is needed so that a single click or turn does not register multiple times.  
 
 This means that from time-to-time, turning or clicking the rotary knob may not register (this is more prevalent with clicking vs. rotating).  First, turning the knob needs to be done somewhat slowly.  Rapidly spinning the knob will very likely miss some of the changes.  Similary, adding a slight hold (~0.5 sec) to the click process may yield better results.  Often just repeating the action will register the click or turn.
 
@@ -113,6 +116,7 @@ If the ESP32 is successfully connected to WiFi, indicated by the solidly lit blu
 - Assure the device you are using and the controller are on the same wireless network.
 
 - Assure you have the proper IP address for the controller.  Use your router or other network tools to verify.  If your router recognizes wireless host names, then you should see a device with the same device name you assigned during onboarding.
+
 - Do not use https:// with the IP address or add any trailing text to the URL.  Just use the IP address.  If the controller's IP address is 192.168.1.217, then just enter this into the browser address bar:  
 <center>
 
@@ -156,6 +160,7 @@ Using the serial debug is a bit of a more advanced operation that requires a sma
 - Disconnect any external power source from the controller.  Also temporarily disconnect any LED strips, if any.  This is because we need to connect the controller to a computer via USB.  _**Never connect a controller to external power and USB at the same time!**_ Doing so may damage or destroy the ESP32.  The LEDs are disconnected because they can draw too much power for the USB port/5V pin.
 
 - After disconnecting external power and any LED strips, connect the controller to a USB port on the computer.
+
 - Download and load the source code (racecar_timer.ino) and open in the Arduino IDE.  You need to make one minor source code change near the top of the code:
 <center>
 
@@ -163,6 +168,7 @@ Using the serial debug is a bit of a more advanced operation that requires a sma
 </center>
 
 - By default, serial monitoring is disabled as it would just add unneeded overhead processing when the system is being used wirelessly.  To enable serial debugging set the value to 1.  Save and upload the changes to the controller.
+
 - As soon as the firmware upload completes, open and watch the serial monitor.  If you miss the initial boot output, just reboot or power cycle the board.  Watch the serial output for messages:
 <center>
 
