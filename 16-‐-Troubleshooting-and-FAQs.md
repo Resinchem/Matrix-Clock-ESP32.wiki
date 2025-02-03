@@ -12,7 +12,7 @@ This is often one of the most challenging steps for newcomers.
 
 If a COM port does not appear, the first thing to check is your USB cable.  Some cables are only meant for charging and will not pass data.  Assure your cable is a data cable.  Try a different cable if you have one.
 
-Another cause may be that you do not have the proper USB to UART/Seria drivers installed.  These generally come preinstalled for most Windows 10/11 and Mac OSes, but if not, you can generally resolve the issue just by installing the driver(s).  The driver needed may vary based on the ESP32’s onboard USB chip, but CP2102 and CH340 are the most common.  Check your board’s documentation.  Here are links to the various drivers if needed (current at time of publication - not tested or vetted): 
+Another cause may be that you do not have the proper USB to UART/Serial drivers installed.  These generally come preinstalled for most Windows 10/11 and Mac OSes, but if not, you can generally resolve the issue just by installing the driver(s).  The driver needed may vary based on the ESP32’s onboard USB chip, but CP2102 and CH340 are the most common.  Check your board’s documentation.  Here are links to the various drivers if needed (current at time of publication - not tested or vetted): 
 - CP2102 Drivers:  [Windows & Mac](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)
 - CH342, CH343 CH9102 Drivers:  [Windows](https://www.wch.cn/downloads/CH343SER_ZIP.html) or [Mac](https://www.wch.cn/downloads/CH34XSER_MAC_ZIP.html)
 - CH340, CH341 Drivers: [Windows](https://www.wch.cn/downloads/CH341SER_ZIP.html) or [Mac](https://www.wch.cn/downloads/CH341SER_MAC_ZIP.html)
