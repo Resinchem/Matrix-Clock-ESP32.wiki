@@ -10,6 +10,8 @@ Each API command begins with the IP address of the controller followed by /api a
 `?mode=x`| 0-3 | Set the mode to Time & Temp (0), Countdown (1), Scoreboard (2) or Text Display (3)
 `?brightness=x `| 0 - 255 | Sets the overall brightness of the matrix
 `?binaryclock=x`|on, off, toggle|Turn on/off binary mode for clock display
+`?tempint=x`|-99 to 199|Push an internal or indoor temperature value to the system. No conversion occurs, so temperature should be send in the desired °F or °C.  Only valid when the indoor temperature source is set to 'Local API'.  Available with firmware version 0.25 or later.  
+`?tempext=x`|-99 to 199|Push an external or outdoor temperature value to the system. No conversion occurs, so temperature should be send in the desired °F or °C.  Only valid when the outdoor temperature source is set to 'Local API'.  Available with firmware version 0.25 or later.
 `?countdown=x`| start, stop, toggle, reset | Use to start, stop or toggle the running state of the countdown. Reset will stop the timer (if running) and reset the countdown timer to the default starting time. The display mode must first be set to Countdown (1) for this command to apply.
 `?buzzer=x` | 1 - 5 | Remotely sound the onboard buzzer for 'x' seconds.  It is recommended to keep the duration to three or less to avoid possible watchdog issues.
 `?leftscore=x`|0 - 99|Set the left (visitor) score on the scoreboard to x.
@@ -69,58 +71,60 @@ This will return a JSON payload with key:value pairs representing all the curren
 
 ```
 {
-   "power":"on",
-   "displaymode":"0",
-   "wled":"off",
-   "binaryclock":"off",
-   "brightness":"25",
-   "countdown":"stopped",
-   "scoreleft":"0",
-   "scoreright":"0",
-   "texttop":"HELLO",
-   "textbottom":"WORLD",
-   "texteffect":"0",
-   "textspeed":"1",
-   "config":{
-      "devicename":"MatrixClock32",
-      "maxmilliamps":"10000",
-      "bootmode":"0",
-      "numfont":"1",
-      "hours":"12",
-      "timezone":"EST+5EDT,M3.2.0/2,M11.1.0/2",
-      "gmtoffset":"na",
-      "dstoffset":"na",
-      "autosync":"on",
-      "ntpserver":"us.pool.ntp.org",
-      "timesyncinterval":"60",
-      "owmkey":"7929********",
-      "owmlat":"39.8083",
-      "owmlong":"-98.555",
-      "tempunits":"F",
-      "tempdisplay":"dual",
-      "tempcorrection":"-0.80",
-      "exttempinterval":"600",
-      "inttempinterval":"60",
-      "countmin":"1",
-      "countsec":"0",
-      "buzzer":"on",
-      "teamleft":"&V",
-      "teamright":"&H",
-      "wledip":"192.168.1.238",
-      "wledpresets":"3",
-      "colors":{
-         "time":"Blue",
-         "tempint":"Red",
-         "tempext":"Green",
-         "countactive":"Green",
-         "countpaused":"Orange",
-         "countfinalmin":"Red",
-         "scoreleft":"Green",
-         "scoreright":"Red",
-         "texttop":"Red",
-         "textbottom":"Green"
-      }
-   }
+ "power":"on",
+ "displaymode":"0",
+ "wled":"off",
+ "binaryclock":"off",
+ "brightness":"15",
+ "countdown":"stopped",
+ "scoreleft":"0",
+ "scoreright":"0",
+ "texttop":"HELLO",
+ "textbottom":"WORLD",
+ "texteffect":"0",
+ "textspeed":"1",
+ "config":{
+    "devicename":"MatrixClock32",
+    "maxmilliamps":"10000",
+    "bootmode":"0",
+    "numfont":"1",
+    "hours":"12",
+    "timezone":"EST+5EDT,M3.2.0/2,M11.1.0/2",
+    "gmtoffset":"na",
+    "dstoffset":"na",
+    "autosync":"on",
+    "ntpserver":"us.pool.ntp.org",
+    "timesyncinterval":"60",
+    "tempunits":"F",
+    "tempdisplay":"dual",
+    "inttempsource":"sensor",
+    "tempcorrection":"-0.80",
+    "inttempinterval":"60",
+    "exttempsource":"owm",
+    "owmkey":"7929********",
+    "owmlat":"39.8083",
+    "owmlong":"-98.5552",
+    "exttempinterval":"600",
+    "countmin":"1",
+    "countsec":"0",
+    "buzzer":"on",
+    "teamleft":"&V",
+    "teamright":"&H",
+    "wledip":"192.168.1.238",
+    "wledpresets":"3",
+    "colors":{
+       "time":"Blue",
+       "tempint":"Red",
+       "tempext":"Green",
+       "countactive":"Green",
+       "countpaused":"Orange",
+       "countfinalmin":"Red",
+       "scoreleft":"Green",
+       "scoreright":"Red",
+       "texttop":"Red",
+       "textbottom":"Green"
+    }
+  }
 }
 ```
 
@@ -156,14 +160,16 @@ dstoffset | -12 to 14 / na | Daylight savings offset hours. Only used if no time
 autosync | on, off | Whether time syncs to an NTP server
 ntpserver | string | Server URL for NTP time sync.  Does not include 'http://'.  Will show 'na' if autosync is off
 timesyncinterval |0, 15 - 1440 | How often, in minutes, the time is synced to the NTP Server.  Will return 0 if autosync is off.
-owmkey| up to 12 chars | Returns a masked string (for security), showing the first 4 characters of the OpenWeatherMap API key, if used. "NA" will be returned if no key is in use.
-owmlat| -90 to +90 | Returns OWM latitude used.  Will return up to four decimals if specified in the settings.
-owmlong| -180 to +180 | Returns OWM longitude used.  Will return up to four decimals if specified in the settings.
 tempunits| F or C | Indicates whether current temperature readings are shown in Fahrenheit or Celsius
 tempdisplay|inside, outside or dual|Indicates which temperatures are displayed when the system is in clock mode
-tempcorrection| -10.00 to +10.00|Correction value applied to indoor temperature sensor.  May contain up to two decimals
-exttempinterval| 10 - ? | How often, in minutes, the outside temperature is refreshed from OpenWeatherMap (minimum of 10 minutes to prevent excess API calls)
-inttempinterval| 1 - ? | How often, in minutes, a new reading is taken from the onboard sensor and the inside temperature is updated.
+inttempsource|sensor or api|Returns the current source for indoor temperature, either the onboard sensor or pushed from an external system via the API.
+tempcorrection| -10.00 to +10.00|Correction value applied to indoor temperature sensor.  May contain up to two decimals. Only applicable if indoor source is 'sensor'.
+inttempinterval| 1 - ? | How often, in minutes, a new reading is taken from the onboard sensor and the inside temperature is updated.  Only applicable if indoor source is 'sensor'.
+exttempsource|owm or api|Returns the current source for outdoor temperature, either OpenWeatherMap (owm) or pushed from an external system via the API.
+owmkey| up to 12 chars | Returns a masked string (for security), showing the first 4 characters of the OpenWeatherMap API key, if used. "NA" will be returned if no key is in use. Only applicable if outside source is 'owm'.
+owmlat| -90 to +90 | Returns OWM latitude used.  Will return up to four decimals if specified in the settings. Only applicable if outside source is 'owm'.
+owmlong| -180 to +180 | Returns OWM longitude used.  Will return up to four decimals if specified in the settings.  Only applicable if outside source is 'owm'.
+exttempinterval| 10 - ? | How often, in minutes, the outside temperature is refreshed from OpenWeatherMap (minimum of 10 minutes to prevent excess API calls). Only applicable if outside source is 'owm'.
 countmin | 0 - 99 | Default starting minutes for the countdown timer
 countsec | 0 - 59 | Default starting seconds for the countdown timer
 buzzer | on, off | Whether the onboard buzzer is enabled and will sound when countdown expires
@@ -220,10 +226,31 @@ If you need to send a value (such as brightness) as part of the command, you can
 
 ```
 rest_command:
-  url: http://192.168.1.182/api?brightness={{ states("input_number.matrix_brightness") | int}}
+  brightness:
+    url: http://192.168.1.182/api?brightness={{ states("input_number.matrix_brightness") | int}}
 ```
 
-This will set the brightness level of the matrix LEDs to the value of the input_number helper in Home Assistant.  You can substitue other entities (like maybe a light level sensor) as well.  By using scripts, automations, helpers and templated entities, you can create a Home Assitant dashboard to also control the basic features of the matrix diplay.
+This will set the brightness level of the matrix LEDs to the value of the input_number helper in Home Assistant.  You can substitue other entities as well.  
+
+This example uses the API to update the external temperature value on the matrix based on a temperature sensor in Home Assistant (the external temperature source must be set to 'Local API' in the settings):
+
+```
+rest_command:
+  set_external_temp:
+    url: http://192.168.1.182/api?exttemp={{ states("sensor.garden_temp") | int}}
+```
+You can then create an automation to push the temperature to the matrix anytime the value of the sensor changes in Home Assistant:
+
+```
+automation:
+  - alias: Update Matrix External Temp
+    triggers:
+      - trigger: state
+        entity_id: sensor.garden_temp
+    actions:
+      - action: rest_command.set_external_temp
+```
+By using scripts, automations, helpers and templated entities, you can create a Home Assitant dashboard to also control the basic features of the matrix diplay.
 
 ![Image](https://github.com/user-attachments/assets/8bf788c1-0db7-4e61-80b8-d2d55ef1002e)
 
