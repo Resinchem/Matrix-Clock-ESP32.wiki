@@ -1,4 +1,4 @@
-To access the web settings, simply enter the controller’s IP address in a browser on the same network, the main settings page should be displayed.  See the onboading section of the wiki if you do not know the IP address of the controller.
+To access the web settings, simply enter the controller’s IP address in a browser on the same network and the main settings page should be displayed.  See the onboading section of the wiki if you do not know the IP address of the controller.
 
 _**Note**_: The controller can be slow to respond at certain times (and based on browser caching) as the code has to wait for the current actions to complete before responding to other requests.  It is recommended that you stop any active timer functions when working with the settings page or performing other operations like firmware updates.  While the ESP32 can do a lot, it is a bit limited in terms of processing power, so it still may take a few seconds for the settings page to be displayed or any changes to be enacted.  Please have a little patience!
 
@@ -120,7 +120,7 @@ Again, remember that you must save the boot defaults and reboot the controller f
 ### Temperature Defaults
 These settings apply to the inside (internal) and outside (external) temperature displays.
 
-![06j_TemperatureSettings](https://github.com/user-attachments/assets/a8f0660a-43a7-43ca-aea0-7ed8d93148f0)
+![Image](https://github.com/user-attachments/assets/fb5cf220-447c-493e-b1c5-5af28e11b17c)
 
 - _Temperature Units_: Temperature can be displayed in °Fahrenheit or °Celcius.  Note that the units are only shown on the matrix when operating in single temperature mode (see next setting).  When displaying dual-temperature, the unit symbol is omitted due to lack of display space.
 
@@ -128,13 +128,46 @@ These settings apply to the inside (internal) and outside (external) temperature
 
 - _Temperature Display_: You can opt to show a single temperature (indoor or outdoor) or both when displaying the time.  As shown above, when displaying dual-temperatures, the temperature unit of measure (F or C) and the AM/PM indicator (when showing 12-hour time) are both omitted.  When showing a single temperature, both the temperature unit and AM/PM indicator are shown.
 
+#### Temperature Sources and Settings
+
+By default, the system uses an onboard temperature sensor (AHT20) for measuring the indoor or internal temperature.  The outdoor temperature uses the free OpenWeatherMap service... which also requires that you obtain an API key (see below).
+
+However, both temperatures can alternatively be populated via API calls.  This allows you to use a third party system (such as Home Assistant) to push temperatures to the system.  The external system or device simply must be able to publish its temperature to the API URL. See the API and Automation section of the wiki for more info.
+
+_Inside or Internal Temperature_
+
+![Image](https://github.com/user-attachments/assets/5d93a26a-ecb3-4518-9880-7d4fe830fa8b)
+
+- _Inside Temp Source_: You can opt to use the onboard temperature sensor (AHT20 if you included it in your build) or you can push the interior temperture from an external system via the API.  Note that when using the API, the initial temperature will be 0° until a value is pushed from the external system.
+
+The following settings only apply if using the onboard sensor.  They are simply ignored when using the API option.
+
 - _Inside Temperature Correction_: If built as shown, an AHT20 temperature sensor is embedded it the external control box.  This sensor has high sensitivity and self-heating from the AHT20 board and/or the rotary encoder itself can impact the temperature.  Or if you install the matrix near a heat source or window, this can also impact the readings.  To compensate, you can add or remove values from the measured temperature in tenths of  a degree, from -10° to +10°.
 
 ![06L_Temperature_Sensor](https://github.com/user-attachments/assets/11bfbb74-7a0e-4d64-8082-2b7f42cfe162)
 
 I used a known good source to calibrate my internal sensor.  I found that the sensor consistently reported a temperature about 0.7°F-0.8°F too warm.  So by entering a correction of -0.8, the reported temperature matches the true room temperature.
 
-- _Inside Refresh Interval_: The indicates how often an internal temperature is retreived from the sensor, and how often the temperature will be update on the display.  There is a minimum update period of one minute, but in most cases a setting of once every 10-15 minutes should work in all cases except where rapid temperature changes may occur.  It does not matter whether you are displaying temperature in °F or °C.  The value entered here is simply added or subtracted from the measure value.
+- _Inside Refresh Interval_: The indicates how often an internal temperature is retreived from the sensor, and how often the temperature will be update on the display.  There is a minimum update period of one minute, but in most cases a setting of once every few minutes should work in all cases except where rapid temperature changes may occur. 
+
+_Outside or External Temperature_
+
+![Image](https://github.com/user-attachments/assets/94f4ebd1-bad0-4c58-91b5-c983540728bb)
+
+- _Outside Temp Source_: You can opt to use the free OpenWeatherMap service (API key required - see below) to retrieve your current local temperature or you can use the API to push the temperature from another source. Note that when using the API, the initial temperature will be 0° until a value is pushed from the external system.   
+
+The following settings only apply if using OpenWeatherMap (OWM) as the source.  They are simply ignored when using the local API option.
+
+- _OWM API Key_: Enter your OWM API key here.  Info on obtaining a free key is covered below.
+
+- _OWM Latitude/Longitude_: Enter your location's latitude and longitude, rounded to a maximum of four decimal places.
+
+_Hint_: Don't know your precise lat/long?  No problem!  Simply open up Google maps in a browser and click a spot in your street or yard.  Google maps will drop a marker and show you the latitude/longitude.
+
+![06N_GoogleLatLong](https://github.com/user-attachments/assets/9fb289bf-4c79-4801-b210-109c1fa3e373)
+
+- _Outside Refresh Interval_: Indicate, in minutes, how often the OpenWeatherMap API should be called to update the external temperature.  This is limited to a minimum value of 10 minutes to assure that the API limit is not exceeded.  While 1,000 per 24 hours works out to a call every 1.44 minutes, recall if you have more than one service using the API under your account, they are cumulative. A 10-minute refresh of the temperature should suffice for most situations.
+
 
 #### OpenWeatherMap
 The firmware uses a free external service to get the external temperature.  OpenWeatherMap was selected because it uses your latitude/longitude, elevation, nearby weather stations and machine learning to report a 'micro' forecast... or in otherwords to report temperature at or very near your location other than from the nearest airport or official news station.
@@ -145,23 +178,18 @@ While free, it does require that you register and obtain an API key (the process
 
 To generate a new API key, simply give the key a meaningful name and click the Generate button.  As you can see above, I've created separate keys for Home Assistant and the matrix clock.  I could have used the same key if desired.  You can create as many keys as you like, but note that the calls from all the various keys are cumulative and count towards your daily quota limit.  Once you have your key, you are ready to setup the external temperature.  Of course using OWM for your temperature source requires that the matrix clock has an Internet connection.
 
-- _OWM API Key_: Copy and paste the API key you generated above.
+- _OWM API Key_: Copy and paste the API key you generated above into the OWM API Key field on the settings page.
 
-- _OWM Latitude/Longitude_: Enter your location's latitude and longitude, rounded to a maximum of four decimal places.
-
-_Hint_: Don't know your precise lat/long?  No problem!  Simply open up Google maps in a browser and click a spot in your street or yard.  Google maps will drop a marker and show you the latitude/longitude.
-
-![06N_GoogleLatLong](https://github.com/user-attachments/assets/9fb289bf-4c79-4801-b210-109c1fa3e373)
-
-- _Outside Refresh Interval_: Indicate, in minutes, how often the API should be called to update the external temperature.  This is limited to a minimum value of 10 minutes to assure that the API limit is not exceeded.  While 1,000 per 24 hours works out to a call every 1.44 minutes, recall if you have more than one service using the API under your account, they are cumulative. A 10-minute refresh of the temperature should suffice for most situations.
 
 _**What if I don't want to create an OpenWeatherMap account?**_
 
 If you don't want to create yet another cloud account (I get it!), or don't want your matrix clock connected to the Internet, then you have a few different options:
 
+- Use the API with another system.  As mentioned above, if you have another source for outdoor temperature, you can push the temperature to the system via an API call.
+
 - Don't use external temperature.  If you do not specify an OWM key, the external temperature will always report 0°, but the system won't "break".  You can use the option above to hide the external temperature and only display the internal temperature.
 
-- Modify the source code to use a different service or even your own sensor that communicates wirelessly to the matrix clock (MQTT for example).  You would need to clone or fork the source code and make these changes yourself.  _**I am simply unable to create an maintain versions for multiple weather services and/or local sensors**_.
+- Modify the source code to use a different service or even your own sensor that communicates wirelessly to the matrix clock (using MQTT for example).  You would need to clone or fork the source code and make these changes yourself.  _**I am simply unable to create an maintain versions for multiple weather services and/or local sensors**_.
 
 ### Countdown Timer Defaults
 These default settings apply to the countdown timer mode of the clock.
