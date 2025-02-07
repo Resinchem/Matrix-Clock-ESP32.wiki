@@ -72,8 +72,46 @@ These settings are applied globally, regardless of display mode (where applicabl
 
 - _Large Number Font_: "Large" numbers are those used to display the standard time, the countdown time and the two scores of the scoreboard.  You can select slightly different fonts to represent these numbers.
 
+#### Auto On/Off
+This can be used to automatically turn the LEDs off (or dimmed) at a given time. The LEDs can then be automatically turned back on (or brightened) at a second time.
+
+![Image](https://github.com/user-attachments/assets/a156236c-ab8d-4c1b-bc28-0f5adbf0f011)
+
+- _Auto On/Off_: Enable this to use the auto on/off feature.  If disabled, all other settings are ignored.
+
+- _Auto-Off (dim) Time_: Specify the hour and minute, in 24-hour or military time, that you wish to turn off or dim the LEDs.  Either the hour or minutes must be non-zero (see notes on midnight below).
+
+- _Off Brightness_: Enter the brightness to apply to the LEDs at the specified 'off' time.  Use '0' if you wish to turn the LEDs off.
+
+- _Auto-On (brighten) Time_: Specify the hour and minute, in 24-hour or military time, that you wish to turn on or brighten the LEDs.  Either the hour or minutes must be non-zero (see notes on midnight below).
+
+- _On Brightness_: Enter the brightness to apply to the LEDs at the specified 'on' time.  This value should be at least '5' or greater or the LEDs may fail to turn on.
+
+_Special notes on midnight (00:00)_
+
+The Auto-On and Auto-Off times must have a non-zero value for either the hours or minutes.  Setting a time to midnight (00:00) effectively disables that auto feature.  This is done so that you can enable Auto On/Off but only use one of the two times.  For example, if you want the LEDs to turn off ('auto-off') at 9:30 pm but then want them to remain off until manually turned back on (e.g. no 'auto-on'), you would set the times as follows:
+
+- Auto-Off Time:  21:30
+- Auto-On Time: 00:00 (effectively disabled)
+
+This allows one of the on/off settings to be used while the other is disabled.  If both times are set to "00:00", it is the equivalent of disabling the on/off feature.
+
+If you wish to use 'midnight', set the time to either 23:59 (11:59 pm) or 00:01 (12:01 am).
+
+_Additional Notes on Auto On/Off_
+
+- The auto-on or auto-off action only takes place during the actual minute that the on/off time occurs.  This means that saving a new on/off time will not take effect until the next occurance of that time.  For example, if the current time is 9:31 pm and you set the auto-off time to 9:30 pm, the LEDs will not immediately shut off.  They won't shut off until the clock again reads 9:30 pm (e.g. 24 hours later).
+
+- The application won't prevent you from setting the same time for both the on and off times, but unpredictable results may occur depending on whether on or off is processed first and the time may flash or alternate between off/on during the minute of the on/off time.  Use a different time for off and on.
+
+- When the clock or LEDs have been turned off via the auto-off feature, you can turn the clock back on by simply changing the brightness via the settings, rotary knob or API.  As long as one minute has passed from the auto-off time, the LEDs will turn on and remain on at the current setting until the next auto on/off time is reached.
+
+- Use caution when making changes to the settings if the LEDs have been turned off via auto-off.  This is because the current brightness level will be zero.  Changing and saving the settings will save this '0' brightness level as the new active setting.  If you need to make setting changes, it is recommended to do so when the clock is not in 'auto-off' mode or first manually set a brightness level in the settings.
+
+- If you have an automation system (like Home Assistant), you can have more precise control of automatically turning the matrix on/off (or setting a brightness) by using the API and automations.  The auto on/off feature here is primarily provided for those without a standalone automation platform.
+
 ### Clock and Time Defaults
-This settings apply to the time zone and offsets for all clock displays.
+This settings apply to the time zone and offsets for all clock/time displays.
 
 ![06g_ClockTimeSettings](https://github.com/user-attachments/assets/5689fba0-c684-48a5-ac89-c81c87fae46d)
 
