@@ -71,60 +71,65 @@ This will return a JSON payload with key:value pairs representing all the curren
 
 ```
 {
- "power":"on",
- "displaymode":"0",
- "wled":"off",
- "binaryclock":"off",
- "brightness":"15",
- "countdown":"stopped",
- "scoreleft":"0",
- "scoreright":"0",
- "texttop":"HELLO",
- "textbottom":"WORLD",
- "texteffect":"0",
- "textspeed":"1",
- "config":{
-    "devicename":"MatrixClock32",
-    "maxmilliamps":"10000",
-    "bootmode":"0",
-    "numfont":"1",
-    "hours":"12",
-    "timezone":"EST+5EDT,M3.2.0/2,M11.1.0/2",
-    "gmtoffset":"na",
-    "dstoffset":"na",
-    "autosync":"on",
-    "ntpserver":"us.pool.ntp.org",
-    "timesyncinterval":"60",
-    "tempunits":"F",
-    "tempdisplay":"dual",
-    "inttempsource":"sensor",
-    "tempcorrection":"-0.80",
-    "inttempinterval":"60",
-    "exttempsource":"owm",
-    "owmkey":"7929********",
-    "owmlat":"39.8083",
-    "owmlong":"-98.5552",
-    "exttempinterval":"600",
-    "countmin":"1",
-    "countsec":"0",
-    "buzzer":"on",
-    "teamleft":"&V",
-    "teamright":"&H",
-    "wledip":"192.168.1.238",
-    "wledpresets":"3",
-    "colors":{
-       "time":"Blue",
-       "tempint":"Red",
-       "tempext":"Green",
-       "countactive":"Green",
-       "countpaused":"Orange",
-       "countfinalmin":"Red",
-       "scoreleft":"Green",
-       "scoreright":"Red",
-       "texttop":"Red",
-       "textbottom":"Green"
-    }
-  }
+   "power": "on",
+   "displaymode": "0",
+   "wled": "off",
+   "binaryclock": "off",
+   "brightness": "15",
+   "countdown": "stopped",
+   "scoreleft": "0",
+   "scoreright": "0",
+   "texttop": "HELLO",
+   "textbottom": "WORLD",
+   "texteffect": "0",
+   "textspeed": "1",
+   "config": {
+      "devicename": "MatrixClock32",
+      "maxmilliamps": "10000",
+      "bootmode": "0",
+      "numfont": "1",
+      "autoonoff": "on",
+      "autoofftime": "23:30",
+      "autooffbrightness": "0",
+      "autoontime": "07:00",
+      "autoonbrightness": "35",
+      "hoursformat": "12",
+      "timezone": "EST+5EDT,M3.2.0/2,M11.1.0/2",
+      "gmtoffset": "na",
+      "dstoffset": "na",
+      "autosync": "on",
+      "ntpserver": "us.pool.ntp.org",
+      "timesyncinterval": "60",
+      "tempunits": "F",
+      "tempdisplay": "dual",
+      "inttempsource": "sensor",
+      "tempcorrection": "-0.80",
+      "inttempinterval": "60",
+      "exttempsource": "owm",
+      "owmkey": "7929********",
+      "owmlat": "39.8083",
+      "owmlong": "-98.5552",
+      "exttempinterval": "600",
+      "countmin": "1",
+      "countsec": "0",
+      "buzzer": "on",
+      "teamleft": "&V",
+      "teamright": "&H",
+      "wledip": "192.168.1.238",
+      "wledpresets": "3",
+      "colors": {
+         "time": "Blue",
+         "tempint": "Red",
+         "tempext": "Green",
+         "countactive": "Green",
+         "countpaused": "Orange",
+         "countfinalmin": "Red",
+         "scoreleft": "Green",
+         "scoreright": "Red",
+         "texttop": "Red",
+         "textbottom": "Green"
+      }
+   }
 }
 ```
 
@@ -153,7 +158,12 @@ devicename|up to 16 chars |Device name assigned during onboarding
 maxmilliamps| 5000-15000 |Max milliamp limiter value set during onboarding
 bootmode | 0 - 4 |Default display mode after boot.  Values correspond to [displaymode] above
 numfont | 0 - 2 | Numeric font in use (0 = seven segment, 1 = modern, 2 = hybrid)
-hours | 12 or 24|Hours displayed in 12-hour or 24-hour format
+autoonoff|on / off|Whether the auto on/off feature is enabled (on) or disabled (off)
+autoofftime| hh:mm | Time (in 24-hour format) when the auto-off brightness will be applied
+autooffbrightness| 0 - 255|Brightness applied at the auto-off time.  Zero will turn LEDs off
+autoontime|hh:mm| Time (in 24-hour format) when the auto-on brightness will be applied
+autoonbrightness| 0 - 255 | Brightness applied at the auto-on time.  This should be greater than 5 to assure the LEDs turn on.
+hoursformat | 12 or 24|Hours displayed in 12-hour or 24-hour format
 timezone | posix string |Current time zone (see web settings for more info). Will return "custom" if offsets in use.
 gmtoffset | -12 to 14 / na | GMT offset hours. Only used if no timezone.  If timezone used, this key will return "na"
 dstoffset | -12 to 14 / na | Daylight savings offset hours. Only used if no timezone.  If timezone used, this key will return "na"
