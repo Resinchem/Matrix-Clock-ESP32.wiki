@@ -105,6 +105,17 @@ If built as shown and the indoor temperature source is set to 'Onboard Sensor', 
 
 I will often used a known good source to calibrate my internal sensor.  I found that the sensor consistently reported a temperature about 0.5°F-1.0°F too warm.  So by entering a correction of -0.8, the reported temperature matches the true room temperature.  Note that by using a known, good source, the temperature can be calibrated to a different area of the room, such as the center of the space as opposed to a wall where the matrix may be mounted.
 
+### Auto On/Off Issues
+Be sure you have read the information for using Auto On/Off under 'Using the Web Settings'.  Most problems relate to the improper use of the times and/or making additional setting changes when the clock is in 'auto-off' mode.
+
+**I set an 'off' (or 'on') time that is five minutes earlier than the current time, but the LEDs remained on (or 'off') when I applied the setting.**
+
+The on-off times are _**only**_ executed at the start of, and during, the minute specified.  In other words, setting a on or off time is "forward-looking".  If the current time is 9:35pm and you set/save an off time of 9:30 pm, the LEDs will not turn off until 9:30 pm the following day.  This applies to the 'on' setting as well.  Any on/off times will not execute until the specified time occurs _after_ the time has been saved.
+
+**The LEDs turned off as expected, but when I tried to turn them back on (rotary knob, web, API, etc.), they briefly turned on and then turned right back off again!**
+
+The auto on/off feature checks and executes (repeatedly) during the actual full minute of the on or off time.  This is so other processing doesn't cause a missed on or off operation.  But this means if you attempt to turn the LEDs back on in the first minute that they were turned off (while the actual time is still the same as the off time), the auto-off feature runs again and just turns them back off!  The same is true if you attempt to turn the LEDs off during the minute that the auto-on routine is active. Wait at least one minute after any on/off operation before making manual changes.
+
 ### Rotary Encoder Issues
 
 The rotary encoder is designed to control brightness by rotating the knob and to toggle the LEDs off/on via a click of the button.  Both of these features require interrupting the main code, which runs multiple times every few milliseconds.  Plus, the addition of debouncing code is needed so that a single click or turn does not register multiple times.  
