@@ -2,6 +2,9 @@
 
 This is a substantial upgrade to the [original matrix clock project](https://github.com/Resinchem/LED-Matrix-Clock_WS2812b) that required Home Assistant/MQTT for management.  This version is standalone and has its own web interface for managing all settings and features.<br>
 
+**_Note: This firmware is specifically designed to work with WS2812b LEDs in a 25x16 matrix layout.  Use of other LEDs or matrix dimensions WILL require substantial modifications to the firmware, which will not be included in this repository._**
+
+
 ![Clock_Modes](https://github.com/user-attachments/assets/6b27a0e8-029c-46b6-83a6-97a6dd2dc785)
 
 PLUS OPTIONAL WLED WITH AUTO-SWITCHING!!!
