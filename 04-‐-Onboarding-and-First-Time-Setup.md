@@ -90,7 +90,7 @@ While WiFi is required to connect to the web settings page, it is possible to us
 
 - _NTP Sync_:  You will not be able to sync time to an external NTP server (e.g. pool.ntp.org). You can point the settings at a local NTP server if you have one, or you will need to maintain (and occasionally update) the date and time yourself.
 
-- _External Temperature_:  The external temperature for your location (based on lat/long) is retrieved from OpenWeatherMap.  Without Internet connectivity, external temperature will always report 0°.  It would theoretically be possible to use a local outdoor temperature sensor, but this would require modifications to the firmware for either a physical wired sensor or to receive temperature values wirelessly via something like MQTT.  A future firmware update may provide additional options for obtaining the outdoor temperature, but currently OpenWeatherMap is the sole option.
+- _External Temperature_:  The external temperature for your location (based on lat/long) is retrieved from OpenWeatherMap by default.  Without Internet connectivity, external temperature will always report 0°.  Starting with release 0.26, the API can now be used to receive the outdoor temperature from a local sensor as long as the sensor or other system (e.g. Home Assistant) can post an HTTP command. Using this method, it is possible to have outdoor temperature without an Internet connection.  See the Wiki API section for more info.
 
 - _New Features_: Obviously any new features added that require Internet connectivity would not be available.
 
