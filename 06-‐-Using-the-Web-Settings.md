@@ -6,7 +6,7 @@ There are a **LOT** of options on the main settings page, so each individual sec
 
 ### Informational Header
 
-![Image](https://github.com/user-attachments/assets/e5978aa3-4d89-4b8a-8c83-9dbec54cce4d)
+![Image](https://github.com/user-attachments/assets/ae58cbb4-50b9-4f10-9acd-13c75f650001)
 
 The top section of the main (and many sub) pages displays some general information regarding the controller.
 
