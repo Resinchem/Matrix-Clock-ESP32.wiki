@@ -43,7 +43,7 @@ There is an important concept to understand before making changes to the remaind
 
 The controller maintains a saved configuration file that is used to apply setting to the matrix each time the controller boots or restarts.  All settings and options on this main settings and options page are stored in this configuration file.  When you make any changes, you can opt to make these changes _temporary_ or save them as the new _boot defaults_.
 
-_Temporary_ changes will be maintained until changed or until the system is restarted or rebooted.  You apply changes temporarily by clearing the "Save all settings as new boot defaults" is **unchecked**.  You may wish to use temporary settings to rapidly make and test various settings.  This might be different colors or something like fine-tuning the temperature correction value.
+_Temporary_ changes will be maintained until changed or until the system is restarted or rebooted.  You apply changes temporarily by assuring the "Save all settings as new boot defaults" is **unchecked**.  You may wish to use temporary settings to rapidly make and test various settings.  This might be different colors or something like fine-tuning the temperature correction value.
 
 If you make settings changes and wish to save them as the new defaults that will be loaded each time the system boots up, simply check the box and then click 'Update'.  The current settings will be written to the saved configuration file.  The system will then reboot and load these new settings as the defaults.
 
