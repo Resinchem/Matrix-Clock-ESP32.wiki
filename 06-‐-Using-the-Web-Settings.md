@@ -73,7 +73,7 @@ These settings are applied globally, regardless of display mode (where applicabl
 - _Large Number Font_: "Large" numbers are those used to display the standard time, the countdown time and the two scores of the scoreboard.  You can select slightly different fonts to represent these numbers.
 
 #### Auto On/Off
-This can be used to automatically turn the LEDs off (or dimmed) at a given time. The LEDs can then be automatically turned back on (or brightened) at a second time.
+This can be used to automatically turn off (or dim) the LEDs at a set time. The LEDs can then be automatically turned back on (or brightened) at a second time.
 
 ![Image](https://github.com/user-attachments/assets/a156236c-ab8d-4c1b-bc28-0f5adbf0f011)
 
